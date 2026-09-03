@@ -19,24 +19,39 @@ export const techDormGallerySceneModel = {
   poster: {
     positions: [
       {
+        x: -5.4,
+        y: 3.65,
+        z: -9.5,
+      },
+      {
         x: -3.6,
-        y: 3.6,
+        y: 3.55,
         z: -9.27,
       },
       {
-        x: -1.2,
-        y: 3.43,
-        z: -8.86,
+        x: -1.8,
+        y: 3.45,
+        z: -8.95,
       },
       {
-        x: 1.2,
-        y: 3.43,
-        z: -8.86,
+        x: 0,
+        y: 3.4,
+        z: -8.8,
+      },
+      {
+        x: 1.8,
+        y: 3.45,
+        z: -8.95,
       },
       {
         x: 3.6,
-        y: 3.6,
+        y: 3.55,
         z: -9.27,
+      },
+      {
+        x: 5.4,
+        y: 3.65,
+        z: -9.5,
       },
     ],
     openPosition: {
@@ -45,13 +60,13 @@ export const techDormGallerySceneModel = {
       z: 1.62,
     },
     size: {
-      width: 1.98,
-      height: 2.52,
+      width: 1.48,
+      height: 2.05,
     },
     stringDrop: 0.74,
     focusScale: 1.84,
     stringWidth: 0.012,
-    stringOffsetX: 0.31,
+    stringOffsetX: 0.24,
   },
   railing: {
     height: 1.15,

@@ -389,7 +389,7 @@ function TechDormPoster({
     <group ref={rootRef}>
       {/* Clothespin directly on the wire */}
       <mesh position={[0, -0.08, 0.15]} rotation={[0, 0, Math.PI]}>
-        <planeGeometry args={[0.3, 0.2]} />
+        <planeGeometry args={[0.24, 0.16]} />
         <meshBasicMaterial map={clothespinTexture} transparent alphaTest={0.1} side={2} />
       </mesh>
 
@@ -550,7 +550,7 @@ export function TechDormGalleryRoom({
   );
 
   const posterHangPoints = useMemo(() => {
-    return [-3.6, -1.2, 1.2, 3.6].map((x) => getCurvePointAtX(sharedCableCurve, x));
+    return [-5.4, -3.6, -1.8, 0, 1.8, 3.6, 5.4].map((x) => getCurvePointAtX(sharedCableCurve, x));
   }, [sharedCableCurve]);
 
   const hangingCablePosition = useMemo(

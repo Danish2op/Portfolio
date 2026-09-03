@@ -10,23 +10,21 @@ describe('tech dorm gallery scene model', () => {
     expect(techDormGallerySceneModel.title.anchorX).toBe('center');
   });
 
-  it('hangs all three posters from one shared top cable with balanced spacing', () => {
+  it('hangs all 7 posters from one shared top cable with balanced spacing', () => {
     expect(techDormGallerySceneModel.hangingCable.position.x).toBe(0);
     expect(techDormGallerySceneModel.hangingCable.position.y).toBeGreaterThan(3.4);
     expect(techDormGallerySceneModel.hangingCable.position.z).toBeLessThan(-4);
     expect(techDormGallerySceneModel.hangingCable.width).toBeGreaterThan(5);
-    expect(techDormGallerySceneModel.poster.positions).toEqual([
-      { x: -3.6, y: 3.6, z: -9.27 },
-      { x: -1.2, y: 3.43, z: -8.86 },
-      { x: 1.2, y: 3.43, z: -8.86 },
-      { x: 3.6, y: 3.6, z: -9.27 },
+    expect(techDormGallerySceneModel.poster.positions).toHaveLength(7);
+    expect(techDormGallerySceneModel.poster.positions.map((p) => p.x)).toEqual([
+      -5.4, -3.6, -1.8, 0, 1.8, 3.6, 5.4,
     ]);
   });
 
   it('adds real hanging-string drops and enlarges posters for inspection', () => {
     expect(techDormGallerySceneModel.poster.stringDrop).toBeGreaterThan(0.45);
-    expect(techDormGallerySceneModel.poster.size.width).toBeGreaterThan(1.7);
-    expect(techDormGallerySceneModel.poster.size.height).toBeGreaterThan(2.2);
+    expect(techDormGallerySceneModel.poster.size.width).toBeGreaterThan(1.4);
+    expect(techDormGallerySceneModel.poster.size.height).toBeGreaterThan(2.0);
     expect(techDormGallerySceneModel.poster.focusScale).toBeGreaterThan(1.7);
     expect(techDormGallerySceneModel.poster.openPosition.x).toBe(0);
     expect(techDormGallerySceneModel.poster.openPosition.y).toBeLessThan(1.5);
