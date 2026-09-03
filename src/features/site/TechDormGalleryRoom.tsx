@@ -335,7 +335,7 @@ function TechDormPoster({
         overwrite: true,
       });
     }
-  }, [isSelected]);
+  }, [isHovered, isSelected]);
 
   useFrame(({ clock }, delta) => {
     if (!rootRef.current) {
