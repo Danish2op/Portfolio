@@ -138,7 +138,7 @@ const roomDetails: Record<RoomId, RoomDetail> = {
     title: 'Tech Dorm',
     summary:
       'A late-night builder room where Danish’s strongest technical signal lives: agentic systems thinking, cross-stack execution, and interfaces that feel shipped instead of staged.',
-    chips: ['Omni-Agent', 'React', 'React Native', 'Node.js', 'Python'],
+    chips: ['Business Buddy', 'CodeBase Onboarding', 'ProofLine', 'OmniAgent', 'React Native'],
     features: [
       {
         title: 'Featured Builds',
