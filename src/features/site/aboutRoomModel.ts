@@ -55,7 +55,7 @@ export const educationCards = [
 
 export const internshipCards = [
   { id: 'livpal', label: 'LivPal', title: 'Product Manager', xOffset: -5.7, yOffset: -1.0 },
-  { id: 'tau', label: 'TelAviv University', title: 'Data Science and SDE Intern\n(Nov 2024 - Nov 2025)', xOffset: -1.9, yOffset: -0.4 },
+  { id: 'tau', label: 'TelAviv University', title: 'Data Science and SDE Intern\n(Oct 2024 - Oct 2025)', xOffset: -1.9, yOffset: -0.4 },
   { id: 'tfu', label: 'SuperTrading by TFU', title: 'AI Native Intern\n(Jan 2026 - Jul 2026)', xOffset: 1.9, yOffset: -0.4 },
-  { id: 'elezon', label: 'Elezon Electric', title: 'AI Native Software Engineer', xOffset: 5.7, yOffset: -1.0 },
+  { id: 'elezon', label: 'Elezon Electric', title: 'AI Native Software Engineer\n(July 2026 - Current)', xOffset: 5.7, yOffset: -1.0 },
 ];

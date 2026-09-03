@@ -32,7 +32,7 @@ const galleryRigPosition = new Vector3(0, 1.6, -5.8);
 const roomCameraIdlePosition = new Vector3(0, 1.18, 1.0);
 const roomCameraLeavingPosition = new Vector3(0, 1.05, 4.8);
 const roomCameraLookTarget = new Vector3(0, 1.55, -4.6);
-const posterOpenTarget = new Vector3(0, 0.45, -1);
+const posterOpenTarget = new Vector3(0, 1.45, 3.2);
 
 type ScenePoint = {
   x: number;
@@ -218,7 +218,7 @@ function TechDormPoster({
   const posterScale = Math.max(sceneModel.poster.focusScale, 1.72);
   const stringOffsetX = sceneModel.poster.stringOffsetX;
   const stringWidth = sceneModel.poster.stringWidth;
-  const basePosition = useMemo(() => new Vector3(0, -1.30, 0.28), []);
+  const basePosition = useMemo(() => new Vector3(0, -1.02, 0.04), []);
   const openPosition = useMemo(
     () => {
       const openTarget = pointToVector(sceneModel.poster.openPosition, posterOpenTarget);
@@ -388,8 +388,8 @@ function TechDormPoster({
   return (
     <group ref={rootRef}>
       {/* Clothespin directly on the wire */}
-      <mesh position={[0, -0.08, 0.15]} rotation={[0, 0, Math.PI]}>
-        <planeGeometry args={[0.24, 0.16]} />
+      <mesh position={[0, -0.04, 0.08]} rotation={[0, 0, Math.PI]}>
+        <planeGeometry args={[0.26, 0.22]} />
         <meshBasicMaterial map={clothespinTexture} transparent alphaTest={0.1} side={2} />
       </mesh>
 
