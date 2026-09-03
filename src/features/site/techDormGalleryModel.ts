@@ -212,15 +212,15 @@ export function createTechDormPosterFrontSvg(
   poster: TechDormGalleryPoster,
   painted = false,
 ) {
-  const summaryLines = wrapSvgText(poster.summary, 28).slice(0, 4);
-  const accentOpacity = painted ? 0.92 : 0.18;
-  const background = painted ? '#fff8e9' : '#fcfbf4';
-  const titleFill = painted ? '#121212' : '#1f1f1f';
-  const titleFontSize = poster.title.length > 18 ? 44 : poster.title.length > 13 ? 54 : 68;
+  const summaryLines = wrapSvgText(poster.summary, 32).slice(0, 4);
+  const accentOpacity = 0.12;
+  const background = '#fcfbf7';
+  const titleFill = '#1a1a1a';
+  const titleFontSize = poster.title.length > 18 ? 44 : poster.title.length > 13 ? 54 : 64;
   const liveBadge = poster.proofHref
     ? `
-      <rect x="520" y="86" width="176" height="38" rx="19" fill="#2e7d32" opacity="0.18" />
-      <text x="608" y="112" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="22" font-weight="bold" fill="#1b5e20">● LIVE DEMO</text>
+      <rect x="526" y="86" width="168" height="34" rx="17" fill="#f0f7f3" stroke="#3d6b4c" stroke-width="2" />
+      <text x="610" y="110" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="20" fill="#1b4d2e">● LIVE DEMO</text>
     `
     : '';
 
@@ -229,76 +229,76 @@ export function createTechDormPosterFrontSvg(
       <rect width="768" height="1024" rx="34" fill="${background}" />
       <rect x="24" y="24" width="720" height="976" rx="30" fill="none" stroke="#1e1e1e" stroke-width="8" />
       <path d="M58 182 C188 118 314 104 710 146 L710 292 C524 334 204 370 58 352 Z" fill="${poster.accent}" opacity="${accentOpacity}" />
-      <text x="72" y="118" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="34" fill="#3d3d3d">${escapeSvgText(poster.kicker)}</text>
+      <text x="72" y="114" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="32" fill="#4a4a4a">${escapeSvgText(poster.kicker)}</text>
       ${liveBadge}
-      <text x="72" y="214" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${titleFontSize}" fill="${titleFill}">${escapeSvgText(poster.title)}</text>
-      <line x1="72" y1="246" x2="684" y2="246" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" />
-      <rect x="68" y="294" width="632" height="278" rx="28" fill="#fffef8" stroke="#1d1d1d" stroke-width="4" />
-      ${renderWrappedTextBlock(summaryLines, 384, 370, 560, 33, 46)}
-      <text x="70" y="704" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="32" fill="#2b2b2b">Stack</text>
-      ${renderStackPills(poster.techStack)}
-      <rect x="70" y="898" width="628" height="76" rx="28" fill="${painted ? poster.accent : '#fffef8'}" stroke="#1d1d1d" stroke-width="4" />
-      <text x="384" y="946" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="34" fill="#1d1d1d">Tap to inspect</text>
+      <text x="72" y="208" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${titleFontSize}" fill="${titleFill}">${escapeSvgText(poster.title)}</text>
+      <line x1="72" y1="236" x2="684" y2="236" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" />
+      <rect x="68" y="278" width="632" height="258" rx="24" fill="#fffef8" stroke="#1d1d1d" stroke-width="3.5" />
+      ${renderWrappedTextBlock(summaryLines, 384, 344, 560, 30, 42)}
+      <text x="70" y="582" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#3d3d3d">Stack</text>
+      ${renderStackPills(poster.techStack, 606)}
+      <rect x="70" y="890" width="628" height="74" rx="26" fill="#fffef8" stroke="#1d1d1d" stroke-width="3.5" />
+      <text x="384" y="938" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="32" fill="#222222">Tap to inspect</text>
     </svg>
   `);
 }
 
 export function createTechDormPosterBackSvg(poster: TechDormGalleryPoster) {
-  const detailLines = wrapSvgText(poster.detail, 32).slice(0, 4);
-  const backTitleFontSize = poster.title.length > 18 ? 40 : poster.title.length > 13 ? 48 : 56;
+  const detailLines = wrapSvgText(poster.detail, 42).slice(0, 3);
+  const backTitleFontSize = poster.title.length > 18 ? 38 : poster.title.length > 13 ? 46 : 52;
   const hasLive = Boolean(poster.proofHref);
   const hasGithub = Boolean(poster.githubHref);
 
   let buttonsSvg = '';
   if (hasLive && hasGithub) {
     buttonsSvg = `
-      <rect x="130" y="605" width="508" height="78" rx="24" fill="#1b5e20" stroke="#1d1d1d" stroke-width="3.5" />
-      <text x="384" y="643" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="30" font-weight="bold" fill="#ffffff">🚀 Visit Live Website</text>
-      <text x="384" y="669" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="19" fill="#c8e6c9">${escapeSvgText(poster.proofHref!.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</text>
+      <rect x="144" y="544" width="480" height="74" rx="22" fill="#f0f7f3" stroke="#1d1d1d" stroke-width="3" />
+      <text x="384" y="580" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" font-weight="bold" fill="#1b4d2e">🚀 Visit Live Website</text>
+      <text x="384" y="604" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="18" fill="#3d6b4c">${escapeSvgText(poster.proofHref!.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</text>
 
-      <rect x="130" y="705" width="508" height="78" rx="24" fill="${poster.accent}" stroke="#1d1d1d" stroke-width="3.5" />
-      <text x="384" y="743" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="30" fill="#111">⌥ View on GitHub</text>
-      <text x="384" y="769" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="18" fill="#444">${escapeSvgText(poster.githubHref!.replace('https://github.com/', ''))}</text>
+      <rect x="144" y="636" width="480" height="74" rx="22" fill="#f8f5ee" stroke="#1d1d1d" stroke-width="3" />
+      <text x="384" y="672" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#1d1d1d">⌥ View on GitHub</text>
+      <text x="384" y="696" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="18" fill="#555555">${escapeSvgText(poster.githubHref!.replace('https://github.com/', ''))}</text>
 
-      <rect x="150" y="805" width="468" height="64" rx="20" fill="#fffef8" stroke="#1d1d1d" stroke-width="3" />
-      <text x="384" y="847" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#555">Tap again to hang it back</text>
+      <rect x="144" y="728" width="480" height="58" rx="20" fill="#fffef9" stroke="#555555" stroke-width="2.5" />
+      <text x="384" y="764" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="24" fill="#666666">Tap again to hang it back</text>
     `;
   } else if (hasLive) {
     buttonsSvg = `
-      <rect x="130" y="660" width="508" height="84" rx="24" fill="#1b5e20" stroke="#1d1d1d" stroke-width="3.5" />
-      <text x="384" y="702" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="32" font-weight="bold" fill="#ffffff">🚀 Visit Live Platform</text>
-      <text x="384" y="730" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="19" fill="#c8e6c9">${escapeSvgText(poster.proofHref!.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</text>
+      <rect x="144" y="580" width="480" height="78" rx="22" fill="#f0f7f3" stroke="#1d1d1d" stroke-width="3" />
+      <text x="384" y="618" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" font-weight="bold" fill="#1b4d2e">🚀 Visit Live Platform</text>
+      <text x="384" y="644" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="18" fill="#3d6b4c">${escapeSvgText(poster.proofHref!.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</text>
 
-      <rect x="150" y="780" width="468" height="66" rx="20" fill="#fffef8" stroke="#1d1d1d" stroke-width="3" />
-      <text x="384" y="822" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#555">Tap again to hang it back</text>
+      <rect x="144" y="680" width="480" height="60" rx="20" fill="#fffef9" stroke="#555555" stroke-width="2.5" />
+      <text x="384" y="718" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="24" fill="#666666">Tap again to hang it back</text>
     `;
   } else if (hasGithub) {
     buttonsSvg = `
-      <rect x="130" y="660" width="508" height="84" rx="24" fill="${poster.accent}" stroke="#1d1d1d" stroke-width="3.5" />
-      <text x="384" y="702" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="32" fill="#111">⌥ View on GitHub</text>
-      <text x="384" y="730" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="19" fill="#444">${escapeSvgText(poster.githubHref!.replace('https://github.com/', ''))}</text>
+      <rect x="144" y="580" width="480" height="78" rx="22" fill="#f8f5ee" stroke="#1d1d1d" stroke-width="3" />
+      <text x="384" y="618" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#1d1d1d">⌥ View on GitHub</text>
+      <text x="384" y="644" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="18" fill="#555555">${escapeSvgText(poster.githubHref!.replace('https://github.com/', ''))}</text>
 
-      <rect x="150" y="780" width="468" height="66" rx="20" fill="#fffef8" stroke="#1d1d1d" stroke-width="3" />
-      <text x="384" y="822" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#555">Tap again to hang it back</text>
+      <rect x="144" y="680" width="480" height="60" rx="20" fill="#fffef9" stroke="#555555" stroke-width="2.5" />
+      <text x="384" y="718" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="24" fill="#666666">Tap again to hang it back</text>
     `;
   } else {
     buttonsSvg = `
-      <rect x="150" y="780" width="468" height="66" rx="20" fill="#fffef8" stroke="#1d1d1d" stroke-width="3" />
-      <text x="384" y="822" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#555">Tap again to hang it back</text>
+      <rect x="144" y="680" width="480" height="60" rx="20" fill="#fffef9" stroke="#555555" stroke-width="2.5" />
+      <text x="384" y="718" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="24" fill="#666666">Tap again to hang it back</text>
     `;
   }
 
   return encodeSvg(`
     <svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024">
-      <rect width="768" height="1024" rx="34" fill="#f9f7ef" />
+      <rect width="768" height="1024" rx="34" fill="#fcfbf7" />
       <rect x="24" y="24" width="720" height="976" rx="30" fill="none" stroke="#1e1e1e" stroke-width="8" />
-      <rect x="60" y="68" width="648" height="96" rx="24" fill="${poster.accent}" opacity="0.78" />
-      <text x="384" y="130" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${backTitleFontSize}" fill="#171717">${escapeSvgText(poster.title)}</text>
-      <text x="384" y="208" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#333">What it does</text>
-      <rect x="70" y="226" width="628" height="152" rx="24" fill="#fffef8" stroke="#1d1d1d" stroke-width="4" />
-      ${renderWrappedTextBlock(detailLines, 384, 280, 552, 29, 42)}
-      <text x="70" y="426" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="28" fill="#333">Core tools</text>
-      ${renderStackPills(poster.techStack, 452)}
+      <rect x="60" y="56" width="648" height="88" rx="22" fill="#f5ede2" stroke="#1d1d1d" stroke-width="3" />
+      <text x="384" y="114" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${backTitleFontSize}" fill="#171717">${escapeSvgText(poster.title)}</text>
+      <text x="384" y="174" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="26" fill="#444444">What it does</text>
+      <rect x="70" y="194" width="628" height="162" rx="24" fill="#fffef8" stroke="#1d1d1d" stroke-width="3.5" />
+      ${renderWrappedTextBlock(detailLines, 384, 246, 560, 26, 38)}
+      <text x="70" y="392" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="26" fill="#444444">Core tools</text>
+      ${renderStackPills(poster.techStack, 412)}
       ${buttonsSvg}
     </svg>
   `);

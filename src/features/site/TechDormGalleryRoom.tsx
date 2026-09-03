@@ -315,12 +315,13 @@ function TechDormPoster({
   }, [basePosition, isSelected, openPosition, posterScale]);
 
   useEffect(() => {
-    const shouldShowPaint = isHovered || isSelected;
+    // Keep hand-drawn pencil illustration intact; no jarring hover color flips
+    const shouldShowPaint = isSelected;
 
     if (paintedFrontRef.current?.material) {
       gsap.to(paintedFrontRef.current.material, {
-        opacity: shouldShowPaint ? 1 : 0,
-        duration: shouldShowPaint ? 0.8 : 0.45,
+        opacity: shouldShowPaint ? 0.22 : 0,
+        duration: 0.5,
         ease: 'power2.out',
         overwrite: true,
       });
@@ -328,13 +329,13 @@ function TechDormPoster({
 
     if (sketchFrontRef.current?.material) {
       gsap.to(sketchFrontRef.current.material, {
-        opacity: shouldShowPaint ? 0 : 1,
-        duration: shouldShowPaint ? 0.55 : 0.35,
+        opacity: 1,
+        duration: 0.35,
         ease: 'power2.out',
         overwrite: true,
       });
     }
-  }, [isHovered, isSelected]);
+  }, [isSelected]);
 
   useFrame(({ clock }, delta) => {
     if (!rootRef.current) {
@@ -405,23 +406,30 @@ function TechDormPoster({
 
             if (x >= 0.15 && x <= 0.85) {
               if (hasLive && hasGithub) {
-                // Button 1: Live Website
-                if (y >= 0.32 && y <= 0.42 && poster.proofHref) {
+                // Button 1: Live Website (y in [544, 618] => v in [0.39, 0.47])
+                if (y >= 0.39 && y <= 0.47 && poster.proofHref) {
                   window.open(poster.proofHref, '_blank');
                   return;
                 }
-                // Button 2: GitHub
-                if (y >= 0.22 && y <= 0.32 && poster.githubHref) {
+                // Button 2: GitHub (y in [636, 710] => v in [0.30, 0.38])
+                if (y >= 0.30 && y <= 0.38 && poster.githubHref) {
                   window.open(poster.githubHref, '_blank');
                   return;
                 }
+                // Button 3: Hang back (y in [728, 786] => v in [0.22, 0.29])
+                if (y >= 0.22 && y <= 0.29) {
+                  onSelect(poster.id);
+                  return;
+                }
               } else if (hasLive) {
-                if (y >= 0.26 && y <= 0.37 && poster.proofHref) {
+                // Button 1: Live Platform (y in [580, 660] => v in [0.35, 0.44])
+                if (y >= 0.35 && y <= 0.44 && poster.proofHref) {
                   window.open(poster.proofHref, '_blank');
                   return;
                 }
               } else if (hasGithub) {
-                if (y >= 0.26 && y <= 0.37 && poster.githubHref) {
+                // Button 1: GitHub (y in [580, 660] => v in [0.35, 0.44])
+                if (y >= 0.35 && y <= 0.44 && poster.githubHref) {
                   window.open(poster.githubHref, '_blank');
                   return;
                 }
