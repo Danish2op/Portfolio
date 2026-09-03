@@ -35,12 +35,14 @@ export type SkillBalloon = {
 };
 
 export const aiSkills: SkillBalloon[] = [
-  { id: 'claude', label: 'Claude Code', xOffset: -4.0, yOffset: 2.0, zOffset: 3.0, size: 'large' },
-  { id: 'agentic', label: 'Agentic AI', xOffset: 4.0, yOffset: 2.5, zOffset: 1.0, size: 'large' },
+  { id: 'claude', label: 'Claude\nCode', xOffset: -3.8, yOffset: 2.3, zOffset: 1.0, size: 'large' },
+  { id: 'agentic', label: 'Agentic AI', xOffset: 3.8, yOffset: 2.3, zOffset: 1.0, size: 'large' },
   { id: 'python', label: 'Python', xOffset: -2.0, yOffset: -1.5, zOffset: 5.0, size: 'medium' },
   { id: 'react', label: 'React', xOffset: 2.0, yOffset: -2.0, zOffset: 4.0, size: 'medium' },
   { id: 'ts', label: 'TypeScript', xOffset: 3.5, yOffset: -0.5, zOffset: -2.0, size: 'medium' },
   { id: 'nextjs', label: 'Next.js', xOffset: -3.0, yOffset: 0.0, zOffset: -1.0, size: 'medium' },
+  { id: 'redis', label: 'Redis', xOffset: -1.6, yOffset: 0.5, zOffset: 0.5, size: 'medium' },
+  { id: 'gcp', label: 'GCP', xOffset: 1.2, yOffset: 0.9, zOffset: -0.5, size: 'medium' },
   { id: 'firebase', label: 'Firebase', xOffset: -4.5, yOffset: -1.2, zOffset: -4.0, size: 'small' },
   { id: 'figma', label: 'Figma', xOffset: 0.0, yOffset: 1.8, zOffset: -3.0, size: 'small' },
   { id: 'gsap', label: 'GSAP', xOffset: 1.5, yOffset: -1.0, zOffset: -5.0, size: 'small' },

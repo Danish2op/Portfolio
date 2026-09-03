@@ -729,6 +729,7 @@ function SkillBalloonMesh({
       <Text
         position={[0, width * 0.12, 0.02]}
         fontSize={width * 0.14}
+        lineHeight={1.15}
         font={sketchFont}
         color={colors.ink}
         anchorX="center"

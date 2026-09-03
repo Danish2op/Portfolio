@@ -60,13 +60,13 @@ export const techDormGallerySceneModel = {
       z: 3.2,
     },
     size: {
-      width: 1.48,
-      height: 2.05,
+      width: 1.62,
+      height: 2.26,
     },
     stringDrop: 0.74,
     focusScale: 1.72,
     stringWidth: 0.012,
-    stringOffsetX: 0.24,
+    stringOffsetX: 0.26,
   },
   railing: {
     height: 1.15,

@@ -37,7 +37,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'An autonomous 24/7 competitor war room for founders that continuously monitors market shifts, pricing changes, and rival moves before you think to ask.',
     detail:
-      'Built on Next.js 14 App Router, Supabase Postgres with RLS, Google Gemini API, and Tavily search orchestration. Employs cryptographic signature hashing for signal deduplication and automated Vercel Cron jobs delivering verified tactical briefs via Resend.',
+      'Monitors your competitors across the web around the clock, delivering automated tactical briefs whenever rivals update pricing, launch features, or change positioning.',
     techStack: ['Next.js 14', 'Supabase', 'Gemini API', 'Tavily'],
     accent: '#f5e6ca',
     timeline: 'Live product',
@@ -51,7 +51,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'Transforms complex, multi-thousand-line GitHub codebases into senior-developer-level architectural onboarding guides and interactive module maps in seconds.',
     detail:
-      'Uses LangGraph to orchestrate a multi-stage DAG analysis pipeline, Tree-sitter for polyglot AST parsing (Python/TS/JS), local ChromaDB with CPU-backed ONNX embeddings (all-MiniLM-L6-v2) for private semantic search, and an async FastAPI WebSocket stream feeding a Tailwind dashboard.',
+      'Turns complex code repositories into guided onboarding walkthroughs, architecture diagrams, and interactive module maps so developers can start contributing immediately.',
     techStack: ['LangGraph', 'FastAPI', 'Tree-sitter', 'ChromaDB'],
     accent: '#d2e8f8',
     timeline: 'Live product',
@@ -65,7 +65,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'A security and action-integrity gateway for AI agents that binds execution strictly to human-approved passports—blocking tool parameter drift from staging to production.',
     detail:
-      'Engineered as a high-assurance monorepo featuring deterministic policy engines, cryptographic Action Passport verification hashes, signed Buzz communication event codecs, and Supabase Edge Functions with tamper-evident audit trails and verified sandbox execution.',
+      'Protects production environments by ensuring autonomous AI agents only execute tool actions that match human-verified security passports and strict safety policies.',
     techStack: ['Next.js 15', 'TypeScript', 'Supabase', 'Edge Functions'],
     accent: '#dbe5de',
     timeline: 'Monorepo MVP',
@@ -79,7 +79,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'A cognitive AI system that combines Python, FastAPI, Next.js, PostgreSQL, and Supabase into one product surface.',
     detail:
-      'Shipped in Apr 2026 with orchestration, retrieval, and full-stack delivery designed around dependable product behavior.',
+      'An all-in-one autonomous assistant that understands natural language goals, conducts web research, plans multi-step tasks, and executes workflows end-to-end.',
     techStack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'Supabase'],
     accent: '#f7e5b2',
     timeline: 'Apr 2026',
@@ -93,7 +93,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'A React Native, Firebase, Tamagui, and Maps API build for friends coordinating plans while moving through the city.',
     detail:
-      'Presented as a live product build, it focuses on location-aware coordination, mobile UX, and reliable sync between friends.',
+      'Helps groups of friends coordinate impromptu meetups by sharing live location pings, suggesting meeting spots, and tracking real-time arrival estimates.',
     techStack: ['React Native', 'Firebase', 'Tamagui', 'Maps API'],
     accent: '#d6f3d2',
     timeline: 'Live product build',
@@ -107,7 +107,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'A real-time chatroom based chat app built as a quick project that uses Streamlit for frontend and Firebase for backend.',
     detail:
-      'A lightweight and fast messaging dashboard. Pair a clean Streamlit interface with a real-time database to manage instant communication and multi-user chatrooms.',
+      'A fast and lightweight real-time messaging application for creating instant chatrooms and talking with friends without any signup friction.',
     techStack: ['Streamlit', 'Firebase', 'Python', 'Realtime DB'],
     accent: '#f7dcd2',
     timeline: 'Quick project',
@@ -121,7 +121,7 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     summary:
       'A campus-facing intelligence dashboard for organizing operational data with Django, Python, Google Sheets API, and Plotly.',
     detail:
-      'Built from Jan 2024 to Jan 2025, it turns spreadsheet-fed records into clear reporting flows and visual analysis for decision-making.',
+      'Collects daily village and campus field data into visual charts, automated reports, and operational dashboards to guide faster leadership decisions.',
     techStack: ['Django', 'Python', 'Google Sheets API', 'Plotly'],
     accent: '#c7e7ff',
     timeline: 'Jan 2024 - Jan 2025',
@@ -216,6 +216,7 @@ export function createTechDormPosterFrontSvg(
   const accentOpacity = painted ? 0.92 : 0.18;
   const background = painted ? '#fff8e9' : '#fcfbf4';
   const titleFill = painted ? '#121212' : '#1f1f1f';
+  const titleFontSize = poster.title.length > 18 ? 44 : poster.title.length > 13 ? 54 : 68;
 
   return encodeSvg(`
     <svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024">
@@ -223,7 +224,7 @@ export function createTechDormPosterFrontSvg(
       <rect x="24" y="24" width="720" height="976" rx="30" fill="none" stroke="#1e1e1e" stroke-width="8" />
       <path d="M58 182 C188 118 314 104 710 146 L710 292 C524 334 204 370 58 352 Z" fill="${poster.accent}" opacity="${accentOpacity}" />
       <text x="72" y="118" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="34" fill="#3d3d3d">${escapeSvgText(poster.kicker)}</text>
-      <text x="72" y="214" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="72" fill="${titleFill}">${escapeSvgText(poster.title)}</text>
+      <text x="72" y="214" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${titleFontSize}" fill="${titleFill}">${escapeSvgText(poster.title)}</text>
       <line x1="72" y1="246" x2="684" y2="246" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" />
       <rect x="68" y="294" width="632" height="278" rx="28" fill="#fffef8" stroke="#1d1d1d" stroke-width="4" />
       ${renderWrappedTextBlock(summaryLines, 384, 370, 560, 33, 46)}
@@ -237,13 +238,14 @@ export function createTechDormPosterFrontSvg(
 
 export function createTechDormPosterBackSvg(poster: TechDormGalleryPoster) {
   const detailLines = wrapSvgText(poster.detail, 30).slice(0, 5);
+  const backTitleFontSize = poster.title.length > 18 ? 40 : poster.title.length > 13 ? 48 : 56;
 
   return encodeSvg(`
     <svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024">
       <rect width="768" height="1024" rx="34" fill="#f9f7ef" />
       <rect x="24" y="24" width="720" height="976" rx="30" fill="none" stroke="#1e1e1e" stroke-width="8" />
       <rect x="60" y="74" width="648" height="102" rx="24" fill="${poster.accent}" opacity="0.78" />
-      <text x="384" y="140" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="56" fill="#171717">${escapeSvgText(poster.title)}</text>
+      <text x="384" y="140" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="${backTitleFontSize}" fill="#171717">${escapeSvgText(poster.title)}</text>
       <text x="384" y="250" text-anchor="middle" font-family="'Cabin Sketch', 'Trebuchet MS', sans-serif" font-size="30" fill="#333">Project notes</text>
       <rect x="70" y="292" width="628" height="344" rx="28" fill="#fffef8" stroke="#1d1d1d" stroke-width="4" />
       ${renderWrappedTextBlock(detailLines, 384, 380, 552, 31, 45)}
