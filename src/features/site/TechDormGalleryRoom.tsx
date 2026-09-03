@@ -398,11 +398,34 @@ function TechDormPoster({
         position={[basePosition.x, basePosition.y, basePosition.z]}
         onClick={(event: any) => {
           event.stopPropagation();
-          if (isSelected && poster.githubHref && event.uv) {
+          if (isSelected && event.uv) {
             const { x, y } = event.uv;
-            if (x >= 0.21 && x <= 0.79 && y >= 0.14 && y <= 0.22) {
-              window.open(poster.githubHref, '_blank');
-              return;
+            const hasLive = Boolean(poster.proofHref);
+            const hasGithub = Boolean(poster.githubHref);
+
+            if (x >= 0.15 && x <= 0.85) {
+              if (hasLive && hasGithub) {
+                // Button 1: Live Website
+                if (y >= 0.32 && y <= 0.42 && poster.proofHref) {
+                  window.open(poster.proofHref, '_blank');
+                  return;
+                }
+                // Button 2: GitHub
+                if (y >= 0.22 && y <= 0.32 && poster.githubHref) {
+                  window.open(poster.githubHref, '_blank');
+                  return;
+                }
+              } else if (hasLive) {
+                if (y >= 0.26 && y <= 0.37 && poster.proofHref) {
+                  window.open(poster.proofHref, '_blank');
+                  return;
+                }
+              } else if (hasGithub) {
+                if (y >= 0.26 && y <= 0.37 && poster.githubHref) {
+                  window.open(poster.githubHref, '_blank');
+                  return;
+                }
+              }
             }
           }
           onSelect(poster.id);
