@@ -208,7 +208,7 @@ const roomDetails: Record<RoomId, RoomDetail> = {
       'A recruiter-facing room that converts internships into fast proof: Danish can adapt, collaborate, and deliver in structured environments.',
     corridorNote:
       'This extra room extends the original four-door format so Danish can show real-team experience without flattening it into one paragraph.',
-    chips: ['LivPal', 'Tel-Aviv University', 'TFU'],
+    chips: ['LivPal', 'Tel-Aviv University', 'TFU', 'Elezon Electric'],
     features: [
       {
         title: 'LivPal',
@@ -224,6 +224,11 @@ const roomDetails: Record<RoomId, RoomDetail> = {
         title: 'TFU',
         detail:
           'Shows domain adaptation, structured delivery, and the ability to contribute under different business constraints.',
+      },
+      {
+        title: 'Elezon Electric',
+        detail:
+          'AI Native Software Engineer driving intelligent system implementation, automation, and modern full-stack workflows.',
       },
     ],
     notes: [

@@ -1234,9 +1234,13 @@ export function AboutRoom({
           </Text>
 
           <group position={[0, 0.8, 0]}>
-            <InternshipIsland card={internshipCards[0]!} islandTex={uowyspa} />
-            <InternshipIsland card={internshipCards[1]!} islandTex={uowyspa} />
-            <InternshipIsland card={internshipCards[2]!} islandTex={freelancewyspa} />
+            {internshipCards.map((card, idx) => (
+              <InternshipIsland
+                key={card.id}
+                card={card}
+                islandTex={idx % 2 === 0 ? uowyspa : freelancewyspa}
+              />
+            ))}
           </group>
         </SegmentContainer>
 
