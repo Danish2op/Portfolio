@@ -1,8 +1,11 @@
 export type TechDormPosterId =
-  | 'digi-vi'
+  | 'business-buddy'
+  | 'code-onboard'
+  | 'proofline'
   | 'omni-agent-v2'
   | 'for-friends-on-the-go'
-  | 'lets-talk';
+  | 'lets-talk'
+  | 'digi-vi';
 
 export type TechDormGalleryPoster = {
   id: TechDormPosterId;
@@ -28,18 +31,46 @@ export const techDormGalleryEnvironmentTexturePaths = [
 
 export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
   {
-    id: 'digi-vi',
-    title: 'DIGI-VI',
-    kicker: 'Digital Village Intelligence Platform',
+    id: 'business-buddy',
+    title: 'Business Buddy',
+    kicker: 'Autonomous Market Intelligence Engine',
     summary:
-      'A campus-facing intelligence dashboard for organizing operational data with Django, Python, Google Sheets API, and Plotly.',
+      'An autonomous 24/7 competitor war room for founders that continuously monitors market shifts, pricing changes, and rival moves before you think to ask.',
     detail:
-      'Built from Jan 2024 to Jan 2025, it turns spreadsheet-fed records into clear reporting flows and visual analysis for decision-making.',
-    techStack: ['Django', 'Python', 'Google Sheets API', 'Plotly'],
-    accent: '#c7e7ff',
-    timeline: 'Jan 2024 - Jan 2025',
-    proofHref: 'https://dv-portal.thapar.edu:8443',
-    githubHref: null,
+      'Built on Next.js 14 App Router, Supabase Postgres with RLS, Google Gemini API, and Tavily search orchestration. Employs cryptographic signature hashing for signal deduplication and automated Vercel Cron jobs delivering verified tactical briefs via Resend.',
+    techStack: ['Next.js 14', 'Supabase', 'Gemini API', 'Tavily'],
+    accent: '#f5e6ca',
+    timeline: 'Live product',
+    proofHref: 'https://businessbuddy.danis.live/',
+    githubHref: 'https://github.com/Danish2op/BusinessBuddy',
+  },
+  {
+    id: 'code-onboard',
+    title: 'CodeBase Onboarding',
+    kicker: 'Autonomous Repository Intelligence Agent',
+    summary:
+      'Transforms complex, multi-thousand-line GitHub codebases into senior-developer-level architectural onboarding guides and interactive module maps in seconds.',
+    detail:
+      'Uses LangGraph to orchestrate a multi-stage DAG analysis pipeline, Tree-sitter for polyglot AST parsing (Python/TS/JS), local ChromaDB with CPU-backed ONNX embeddings (all-MiniLM-L6-v2) for private semantic search, and an async FastAPI WebSocket stream feeding a Tailwind dashboard.',
+    techStack: ['LangGraph', 'FastAPI', 'Tree-sitter', 'ChromaDB'],
+    accent: '#d2e8f8',
+    timeline: 'Live product',
+    proofHref: 'https://codeonboard.danis.live/',
+    githubHref: 'https://github.com/Danish2op/CodeBaseOnboarding',
+  },
+  {
+    id: 'proofline',
+    title: 'ProofLine',
+    kicker: 'Human-Agent Action Integrity Gateway',
+    summary:
+      'A security and action-integrity gateway for AI agents that binds execution strictly to human-approved passports—blocking tool parameter drift from staging to production.',
+    detail:
+      'Engineered as a high-assurance monorepo featuring deterministic policy engines, cryptographic Action Passport verification hashes, signed Buzz communication event codecs, and Supabase Edge Functions with tamper-evident audit trails and verified sandbox execution.',
+    techStack: ['Next.js 15', 'TypeScript', 'Supabase', 'Edge Functions'],
+    accent: '#dbe5de',
+    timeline: 'Monorepo MVP',
+    proofHref: 'https://proofline.danis.live/',
+    githubHref: 'https://github.com/Danish2op/ProofLine',
   },
   {
     id: 'omni-agent-v2',
@@ -82,6 +113,20 @@ export const techDormGalleryPosters: readonly TechDormGalleryPoster[] = [
     timeline: 'Quick project',
     proofHref: 'https://github.com/Danish2op/LetsTalk',
     githubHref: 'https://github.com/Danish2op/LetsTalk',
+  },
+  {
+    id: 'digi-vi',
+    title: 'DIGI-VI',
+    kicker: 'Digital Village Intelligence Platform',
+    summary:
+      'A campus-facing intelligence dashboard for organizing operational data with Django, Python, Google Sheets API, and Plotly.',
+    detail:
+      'Built from Jan 2024 to Jan 2025, it turns spreadsheet-fed records into clear reporting flows and visual analysis for decision-making.',
+    techStack: ['Django', 'Python', 'Google Sheets API', 'Plotly'],
+    accent: '#c7e7ff',
+    timeline: 'Jan 2024 - Jan 2025',
+    proofHref: 'https://dv-portal.thapar.edu:8443',
+    githubHref: null,
   },
 ] as const;
 

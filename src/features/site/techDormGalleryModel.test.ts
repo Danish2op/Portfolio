@@ -14,26 +14,37 @@ describe('tech dorm gallery model', () => {
         title: poster.title,
       })),
     ).toEqual([
-      { id: 'digi-vi', title: 'DIGI-VI' },
+      { id: 'business-buddy', title: 'Business Buddy' },
+      { id: 'code-onboard', title: 'CodeBase Onboarding' },
+      { id: 'proofline', title: 'ProofLine' },
       { id: 'omni-agent-v2', title: 'Omni-Agent V2' },
       { id: 'for-friends-on-the-go', title: 'For Friends On The Go' },
       { id: 'lets-talk', title: 'LetsTalk' },
+      { id: 'digi-vi', title: 'DIGI-VI' },
     ]);
   });
 
   it('anchors every poster in the user-provided project stack instead of placeholders', () => {
-    expect(techDormGalleryPosters.map((poster) => poster.techStack.length)).toEqual([4, 5, 4, 4]);
+    expect(techDormGalleryPosters.map((poster) => poster.techStack.length)).toEqual([4, 4, 4, 5, 4, 4, 4]);
     expect(
       techDormGalleryPosters.flatMap((poster) => poster.techStack),
     ).toEqual(
       expect.arrayContaining([
+        'Next.js 14',
+        'Supabase',
+        'Gemini API',
+        'Tavily',
+        'LangGraph',
+        'FastAPI',
+        'Tree-sitter',
+        'ChromaDB',
+        'Next.js 15',
+        'TypeScript',
+        'Edge Functions',
         'Django',
         'Google Sheets API',
         'Plotly',
-        'FastAPI',
-        'Next.js',
         'PostgreSQL',
-        'Supabase',
         'React Native',
         'Tamagui',
         'Maps API',
@@ -54,9 +65,19 @@ describe('tech dorm gallery model', () => {
       })),
     ).toEqual([
       {
-        title: 'DIGI-VI',
-        timeline: 'Jan 2024 - Jan 2025',
-        proofHref: 'https://dv-portal.thapar.edu:8443',
+        title: 'Business Buddy',
+        timeline: 'Live product',
+        proofHref: 'https://businessbuddy.danis.live/',
+      },
+      {
+        title: 'CodeBase Onboarding',
+        timeline: 'Live product',
+        proofHref: 'https://codeonboard.danis.live/',
+      },
+      {
+        title: 'ProofLine',
+        timeline: 'Monorepo MVP',
+        proofHref: 'https://proofline.danis.live/',
       },
       {
         title: 'Omni-Agent V2',
@@ -72,6 +93,11 @@ describe('tech dorm gallery model', () => {
         title: 'LetsTalk',
         timeline: 'Quick project',
         proofHref: 'https://github.com/Danish2op/LetsTalk',
+      },
+      {
+        title: 'DIGI-VI',
+        timeline: 'Jan 2024 - Jan 2025',
+        proofHref: 'https://dv-portal.thapar.edu:8443',
       },
     ]);
   });
