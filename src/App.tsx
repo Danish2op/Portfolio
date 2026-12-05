@@ -1,4 +1,5 @@
 import { RouterProvider } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 
 import { AppProviders } from './app/providers';
 import { router } from './app/router';
@@ -15,6 +16,7 @@ export default function App() {
         <h2>Rotate your device</h2>
         <p>This experience is designed for landscape mode.</p>
       </div>
+      <Analytics />
     </AppProviders>
   );
 }
